@@ -1,0 +1,23 @@
+---
+description: 强制所有 Python 包安装与运行走项目级独立 conda 环境，禁止使用系统 Python / base 环境
+alwaysApply: true
+---
+
+# conda-guard：项目级 Conda 环境隔离
+
+1. 禁止使用系统 Python 或 conda base 环境执行 `pip install`、`conda install` 或运行项目代码。
+2. 每个项目使用以项目文件夹名命名的独立 conda 环境（转小写，空格/非法字符替换为 `-`）。
+3. 所有 Python 命令统一加 `conda run -n <env>` 前缀（无需 activate）：
+   - `conda run -n <env> pip install <package>`
+   - `conda run -n <env> python script.py`
+4. 涉及 Python 任务先 `conda env list` 检查环境，不存在则自动创建：
+   - 有 `environment.yml` → `conda env create -f environment.yml -n <env>`
+   - 有 `requirements.txt` → `conda create -n <env> python=3.11 -y` 后安装
+   - 全新项目 → `conda create -n <env> python=3.11 -y`（遵循 `pyproject.toml` 的 `requires-python`）
+5. 安装/卸载包后必须重新导出：
+   - `conda env export -n <env> --no-builds > environment.yml`
+   - `conda run -n <env> pip freeze > requirements.txt`
+   - Windows PowerShell 5.1 用 `| Out-File -Encoding utf8` 代替 `>`
+6. 首次创建环境后，将解释器路径（`conda run -n <env> python -c "import sys; print(sys.executable)"`）合并写入 `.vscode/settings.json` 的 `python.defaultInterpreterPath`。
+7. 删除 conda 环境前必须向用户确认。
+8. 优先 pip 装包；复杂二进制依赖（cudatoolkit、gdal、mkl）才用 conda install。环境名冲突时改用 `<项目名>-<父目录名>`。`conda run` 输出被吞时加 `--no-capture-output`。
