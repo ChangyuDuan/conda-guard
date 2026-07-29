@@ -1,0 +1,4 @@
+# 保证 shell 脚本在任何平台 checkout 后都是 LF，否则 Linux/macOS 下无法执行
+install.sh text eol=lf
+*.ps1 text eol=crlf
+*.md text
