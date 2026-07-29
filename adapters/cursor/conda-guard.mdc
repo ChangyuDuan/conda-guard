@@ -12,8 +12,8 @@ alwaysApply: true
    - `conda run -n <env> python script.py`
 4. 涉及 Python 任务先 `conda env list` 检查环境，不存在则自动创建：
    - 有 `environment.yml` → `conda env create -f environment.yml -n <env>`
-   - 有 `requirements.txt` → `conda create -n <env> python=3.11 -y` 后安装
-   - 全新项目 → `conda create -n <env> python=3.11 -y`（遵循 `pyproject.toml` 的 `requires-python`）
+   - 有 `requirements.txt` → `conda create -n <env> python=3.13 -y` 后安装
+   - 全新项目 → `conda create -n <env> python=3.13 -y`（遵循 `pyproject.toml` 的 `requires-python`）
 5. 安装/卸载包后必须重新导出：
    - `conda env export -n <env> --no-builds > environment.yml`
    - `conda run -n <env> pip freeze > requirements.txt`

@@ -64,7 +64,7 @@ cd conda-guard
 安装后新开一个 AI 会话，让 AI 装任意一个包（如 `帮我安装 requests`），观察它是否：
 
 1. 先执行 `conda env list` 检查环境
-2. 环境不存在时自动 `conda create -n <项目名> python=3.11 -y`
+2. 环境不存在时自动 `conda create -n <项目名> python=3.13 -y`
 3. 用 `conda run -n <项目名> pip install requests` 安装
 4. 安装后导出 `environment.yml` 和 `requirements.txt`
 

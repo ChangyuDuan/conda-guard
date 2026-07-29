@@ -36,12 +36,12 @@ conda env list
   ```
 - **有 `requirements.txt`** → 创建后安装：
   ```bash
-  conda create -n <env> python=3.11 -y
+  conda create -n <env> python=3.13 -y
   conda run -n <env> pip install -r requirements.txt
   ```
-- **全新项目** → 直接创建（默认 python=3.11，若项目文件中声明了版本则遵循，如 `pyproject.toml` 的 `requires-python`）：
+- **全新项目** → 直接创建（默认 python=3.13，若项目文件中声明了版本则遵循，如 `pyproject.toml` 的 `requires-python`）：
   ```bash
-  conda create -n <env> python=3.11 -y
+  conda create -n <env> python=3.13 -y
   ```
 
 创建后无需询问用户，直接继续任务。
